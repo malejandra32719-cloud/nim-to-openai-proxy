@@ -736,10 +736,14 @@ app.post('/v1/chat/completions', async (req, res) => {
       };
 
       res.json(openaiResponse);
-    }
-  } catch (error) {
-    console.error('[PROXY] Fatal error:', error.message);
-    console.error('[PROXY] NIM response:', error.response?.data);
+    
+   } catch (error) {
+  console.error("Proxy error:", error.message);
+  const status = error.response?.status || 500;
+  const message = error.response?.data?.detail || error.response?.data || error.message;
+  res.status(status).json({ error: { message } });
+}
+
 
     if (!res.headersSent) {
       // Express only sets Content-Type if unset; force JSON in case the
