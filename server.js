@@ -738,13 +738,29 @@ app.post('/v1/chat/completions', async (req, res) => {
       res.json(openaiResponse);
   
 }}
-     catch (error) {const status = (error.response && error.response.status) || 500;
-  const message =
-    (error.response && error.response.data && error.response.data.detail) ||
-    (error.response && error.response.data) ||
-    error.message ||
-    "Unknown proxy error";
+     catch (error) {
+  console.error("Proxy error:", error.message);
+  
+  const status = (error.response && error.response.status) || 500;
+  
+  // Safely extract a non-circular error message or fallback string
+  let message = "Unknown proxy error";
+  if (error.response) {
+    if (typeof error.response.data === "string") {
+      message = error.response.data;
+    } else if (error.response.data && error.response.data.detail) {
+      message = error.response.data.detail;
+    } else if (error.response.data && error.response.data.message) {
+      message = error.response.data.message;
+    } else {
+      message = `Upstream error status ${status}`;
+    }
+  } else {
+    message = error.message;
+  }
+
   res.status(status).json({ error: { message: String(message) } });
+}
 
     if (!res.headersSent) {
       // Express only sets Content-Type if unset; force JSON in case the
