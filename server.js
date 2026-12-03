@@ -736,12 +736,16 @@ app.post('/v1/chat/completions', async (req, res) => {
       };
 
       res.json(openaiResponse);
-    
-    catch (error) {
+    }
+     catch (error) {
   console.error("Proxy error:", error.message);
-  const status = error.response?.status || 500;
-  const message = error.response?.data?.detail || error.response?.data || error.message;
-  res.status(status).json({ error: { message } });
+  const status = (error.response && error.response.status) || 500;
+  const message =
+    (error.response && error.response.data && error.response.data.detail) ||
+    (error.response && error.response.data) ||
+    error.message ||
+    "Unknown proxy error";
+  res.status(status).json({ error: { message: String(message) } });
 }
 
 
