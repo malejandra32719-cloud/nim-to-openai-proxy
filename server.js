@@ -737,7 +737,7 @@ app.post('/v1/chat/completions', async (req, res) => {
 
       res.json(openaiResponse);
   
-}
+}}
      catch (error) {const status = (error.response && error.response.status) || 500;
   const message =
     (error.response && error.response.data && error.response.data.detail) ||
