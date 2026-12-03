@@ -736,18 +736,15 @@ app.post('/v1/chat/completions', async (req, res) => {
       };
 
       res.json(openaiResponse);
-    }
-     catch (error) {
-  console.error("Proxy error:", error.message);
-  const status = (error.response && error.response.status) || 500;
+  
+}
+     catch (error) {const status = (error.response && error.response.status) || 500;
   const message =
     (error.response && error.response.data && error.response.data.detail) ||
     (error.response && error.response.data) ||
     error.message ||
     "Unknown proxy error";
   res.status(status).json({ error: { message: String(message) } });
-}
-
 
     if (!res.headersSent) {
       // Express only sets Content-Type if unset; force JSON in case the
